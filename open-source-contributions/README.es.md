@@ -2,34 +2,7 @@
 
 [Volver al portfolio](../README.es.md) · [Back to portfolio in English](README.md)
 
-Esta área recoge contribuciones revisadas y aceptadas en proyectos mantenidos por otras personas. Separa el trabajo incorporado a proyectos externos de los proyectos de mis propios repositorios.
-
-## Revisión de código externo y diagnóstico de incidencias
-
-### Dokploy — detección de una dependencia ausente en el programador de copias de seguridad
-
-[Pull request #5349](https://github.com/Dokploy/dokploy/pull/5349) · [Commit posterior del autor `5a7084c`](https://github.com/Dokploy/dokploy/pull/5349/commits/5a7084c)
-
-- Revisé una propuesta de terceros para incorporar destinos de backup Google Drive, OneDrive, FTPS y SFTP.
-- Señalé que las copias programadas FTP/SFTP autenticadas con contraseña ejecutaban `rclone obscure` mediante `getRclonePathAndFlags`, pero la imagen Docker independiente de `apps/schedules` no incluía el ejecutable `rclone`.
-- Propuse incluir un binario rclone con versión fijada y verificación de integridad en la imagen del programador, más una prueba de humo desde ese entorno.
-- El autor incorporó posteriormente `rclone` a esa imagen en el commit `5a7084c` y describió explícitamente la modificación como corrección del entorno del programador. Después comunicó 5/5 verificaciones CI y 1.245/1.245 pruebas superadas en una versión posterior; son **resultados comunicados por el autor**, no pruebas ejecutadas por mí.
-- **Estado:** comentario público de revisión técnica seguido de una corrección relacionada del autor. La PR seguía abierta, pendiente de revisión y aprobación, a fecha 17-10-2026. No se atribuye autoría de la PR ni integración en el proyecto original.
-
-**Evidencia:** [observación y seguimiento del autor en la PR #5349](https://github.com/Dokploy/dokploy/pull/5349)
-
-## Contribuciones presentadas (sin fusionar)
-
-### Co4 — metadatos del paquete Python y visibilidad en PyPI
-
-[Pull request #13](https://github.com/JerrettDavis/Co4/pull/13) · [Issue relacionada #12](https://github.com/JerrettDavis/Co4/issues/12)
-
-- Presenté una modificación de `pyproject.toml` para añadir las URLs del proyecto y clasificadores Trove de PyPI, incluido el clasificador de licencia MIT exigido en la issue.
-- Documenté la instalación editable aislada, la construcción de la wheel aislada, la compilación de Python y la comprobación de espacios. La inspección de metadatos de la wheel registró cinco URLs y ocho clasificadores.
-- Resultado comunicado de los tests: 93 superados y 1 fallido; el test fallido esperaba `examples/worker.toml`, ausente y excluido por Git, fuera del alcance del cambio de metadatos.
-- **Estado:** cerrada sin fusionar. Es una contribución propuesta y probada, no un cambio aceptado en el proyecto original; no afirmo que se incorporase la implementación.
-
-**Evidencia:** [PR, diferencias propuestas, comprobaciones y estado final](https://github.com/JerrettDavis/Co4/pull/13)
+Esta página reúne trabajo aceptado en proyectos mantenidos por otras personas. Separa las PR fusionadas de las issues aceptadas por sus mantenedores; aceptar un informe no implica que ya exista una versión publicada con el arreglo.
 
 ## Contribuciones fusionadas
 
@@ -49,9 +22,8 @@ Esta área recoge contribuciones revisadas y aceptadas en proyectos mantenidos p
 - Incorporé y reorganicé 23 casos de regresión en las suites existentes, incluidos niveles, propagación, configuración repetida y desactivación de logs.
 - Añadí cobertura de integración simultánea de Azure Monitor y OTLP, comprobando un solo `LoggingHandler` y `LoggerProvider` con ambos procesadores/exportadores.
 - Incorporé las observaciones del mantenimiento sobre ubicación de las pruebas y documentación concisa. La PR fue aprobada y fusionada en `main` el 16-10-2026.
-- La publicación del paquete está prevista para la primera semana de noviembre de 2026, según el mantenedor; todavía no es una publicación confirmada.
 
-**Evidencia:** [PR fusionada, cambios y revisiones](https://github.com/microsoft/opentelemetry-distro-python/pull/288) · [comentario sobre publicación](https://github.com/microsoft/opentelemetry-distro-python/pull/288#issuecomment-6218513273)
+**Evidencia:** [PR fusionada, cambios y revisiones](https://github.com/microsoft/opentelemetry-distro-python/pull/288)
 
 ### PlasmaPy — orientación sobre unidades y partículas en `AGENTS.md`
 
@@ -87,3 +59,42 @@ Esta área recoge contribuciones revisadas y aceptadas en proyectos mantenidos p
 - La contribución se fusionó en la rama `master` del proyecto original. La persona mantenedora confirmó que el cambio cerró dos alertas de CodeQL por exposición de trazas.
 
 **Evidencia:** la implementación, las pruebas, las comprobaciones de CI y la respuesta de la persona mantenedora están en el pull request fusionado. Esta contribución documenta una corrección de seguridad acotada; no afirma que se haya realizado una auditoría completa de StockVeda.
+
+## Issues aceptadas — correcciones incorporadas
+
+### Qibo — orden de las bases de medida de Pauli
+
+[Issue #2146](https://github.com/qiboteam/qibo/issues/2146) · [PR de corrección #2151](https://github.com/qiboteam/qibo/pull/2151)
+
+- Informé de que las expectativas simbólicas calculadas mediante muestras podían asociar las bases de Pauli a qubits equivocados cuando los factores aparecían fuera de orden.
+- El mantenedor cerró la issue como completada mediante la PR fusionada el 25-11-2026.
+
+### Ejemplos de plugins de Penpot — compilación con la plantilla inicial
+
+[Issue #10](https://github.com/penpot/penpot-plugins-samples/issues/10) · [PR de corrección #11](https://github.com/penpot/penpot-plugins-samples/pull/11)
+
+- Reproduje errores de tipos que impedían compilar los ejemplos `components-library` y `create-interactive-prototype` con la plantilla inicial.
+- El mantenedor vinculó la PR de corrección y cerró la issue mediante el [commit `15200230`](https://github.com/penpot/penpot-plugins-samples/commit/15200230ec0072079d3a1bdf44c37c33190f958b) el 23-11-2026.
+
+### PeerTube — documentación del comando de subida
+
+[Issue #7877](https://github.com/Chocobozzz/PeerTube/issues/7877) · [Commit de corrección](https://github.com/Chocobozzz/PeerTube/commit/5a30488ddd469d5d72491c5569385f53bd6bb3bc)
+
+- Informé de que `peertube-cli upload` rechazaba la ruta posicional mostrada en la guía e indiqué el uso de `--file`.
+- El responsable del proyecto marcó el informe como fallo confirmado y lo cerró como corregido el 20-11-2026.
+
+## Issues aceptadas — seguimiento pendiente
+
+### Decidim — versión de PostgreSQL en la guía para Ubuntu
+
+[Issue #18158](https://github.com/decidim/decidim/issues/18158) · [Seguimiento del mantenedor #18176](https://github.com/decidim/decidim/issues/18176)
+
+- Informé de que la guía para Ubuntu 24.04 selecciona PostgreSQL 16 aunque el requisito documentado es 17.4 o superior.
+- El mantenedor cerró el informe a favor del seguimiento #18176. Este continúa abierto; no afirmo que exista un arreglo.
+
+### pyRiemann — normalización por determinante a escala EEG
+
+[Issue #516](https://github.com/pyRiemann/pyRiemann/issues/516) · [Respuesta de un miembro del proyecto](https://github.com/pyRiemann/pyRiemann/issues/516#issuecomment-7138443797)
+
+- Reproduje el redondeo a cero del determinante en matrices de covarianza invertibles de pequeña escala y propuse usar `slogdet`.
+- Un miembro del proyecto aprobó el enfoque y pidió una prueba de equivalencia. La issue sigue abierta; la implementación está pendiente.

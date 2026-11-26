@@ -2,34 +2,7 @@
 
 [Back to portfolio](../README.md) · [Volver al portfolio en español](README.es.md)
 
-This area records contributions reviewed and accepted in projects maintained by others. It distinguishes upstream work from projects in my own repositories.
-
-## External code review and issue diagnosis
-
-### Dokploy — scheduler backup runtime dependency identified
-
-[Pull request #5349](https://github.com/Dokploy/dokploy/pull/5349) · [Author's follow-up commit `5a7084c`](https://github.com/Dokploy/dokploy/pull/5349/commits/5a7084c)
-
-- Reviewed a third-party proposal introducing Google Drive, OneDrive, FTPS and SFTP backup destinations.
-- Flagged that scheduled password-authenticated FTP/SFTP backup operations call `rclone obscure` via `getRclonePathAndFlags`, while the separate `apps/schedules` Docker runtime did not include the `rclone` executable.
-- Suggested provisioning a pinned, integrity-verified rclone binary in the scheduler image and covering the runtime with a smoke test.
-- The PR author subsequently added rclone to the scheduler image in commit `5a7084c`, explicitly describing this as the scheduler runtime fix. The author later reported an independent 5/5 CI pass and 1,245/1,245 tests passing on a later PR head; these are **author-reported results**, not tests performed by this reviewer.
-- **Status:** Public technical review comment followed by a related fix from the PR author. The PR remained open awaiting upstream review/approval as of 2026-10-17. This is not a claim of authorship of the PR or a merged upstream change.
-
-**Evidence:** [review comment and author response in PR #5349](https://github.com/Dokploy/dokploy/pull/5349)
-
-## Submitted contributions (not merged)
-
-### Co4 — Python package metadata and PyPI discoverability
-
-[Pull request #13](https://github.com/JerrettDavis/Co4/pull/13) · [Related issue #12](https://github.com/JerrettDavis/Co4/issues/12)
-
-- Submitted a `pyproject.toml` update adding project URLs and PyPI Trove classifiers, including the MIT license classifier required by the issue.
-- Reported successful isolated editable installation, isolated wheel build, Python compilation, and whitespace checks. Wheel metadata inspection reported five project URLs and eight classifiers.
-- Reported test result: 93 passed, 1 failed; the failing distribution test expected an absent, Git-ignored `examples/worker.toml`, outside the metadata-only change.
-- **Status:** Closed without merge. This is a submitted and tested contribution, not an accepted upstream change; no claim is made that the implementation was incorporated.
-
-**Evidence:** [PR, proposed diff, validation notes, and final status](https://github.com/JerrettDavis/Co4/pull/13)
+This page lists accepted work in projects maintained by others. It separates merged pull requests from issues accepted by maintainers; an accepted report does not imply a published fix.
 
 ## Merged contributions
 
@@ -49,9 +22,8 @@ This area records contributions reviewed and accepted in projects maintained by 
 - Added and reorganized 23 regression cases into existing test suites, covering default and named loggers, levels, propagation, repeat setup, and disabled logging.
 - Added integration coverage for concurrent Azure Monitor and OTLP logging: a single `LoggingHandler` and `LoggerProvider` with both exporters/processors.
 - Incorporated maintainer feedback on test placement and concise documentation. The PR received maintainer approval and was merged into upstream `main` on 2026-10-16.
-- The maintainer expects a package release in the first week of November 2026; this is a forecast, not a confirmed published version.
 
-**Evidence:** [merged PR, changes and reviews](https://github.com/microsoft/opentelemetry-distro-python/pull/288) · [release timing comment](https://github.com/microsoft/opentelemetry-distro-python/pull/288#issuecomment-6218513273)
+**Evidence:** [merged PR, changes and reviews](https://github.com/microsoft/opentelemetry-distro-python/pull/288)
 
 ### PlasmaPy — units and particle guidance in `AGENTS.md`
 
@@ -87,3 +59,42 @@ This area records contributions reviewed and accepted in projects maintained by 
 - Merged into the upstream `master` branch. The maintainer confirmed the change closed two CodeQL stack-trace-exposure alerts.
 
 **Evidence:** implementation, tests, CI checks, and maintainer feedback are available in the merged pull request. This contribution documents a focused security fix; it does not claim a full security audit of StockVeda.
+
+## Accepted issues — fixes merged or committed
+
+### Qibo — sampled Pauli basis ordering
+
+[Issue #2146](https://github.com/qiboteam/qibo/issues/2146) · [Maintainer fix PR #2151](https://github.com/qiboteam/qibo/pull/2151)
+
+- Reported that sampled symbolic expectations could pair Pauli measurement bases with the wrong qubits when operator factors appeared out of order.
+- The maintainer closed the issue as completed through the merged fix PR on 2026-11-25.
+
+### Penpot plugin samples — builds against the starter template
+
+[Issue #10](https://github.com/penpot/penpot-plugins-samples/issues/10) · [Fix PR #11](https://github.com/penpot/penpot-plugins-samples/pull/11)
+
+- Reproduced type errors that prevented the `components-library` and `create-interactive-prototype` samples from building against the starter template.
+- The maintainer linked the fix PR and closed the issue through [commit `15200230`](https://github.com/penpot/penpot-plugins-samples/commit/15200230ec0072079d3a1bdf44c37c33190f958b) on 2026-11-23.
+
+### PeerTube — CLI upload documentation
+
+[Issue #7877](https://github.com/Chocobozzz/PeerTube/issues/7877) · [Fix commit](https://github.com/Chocobozzz/PeerTube/commit/5a30488ddd469d5d72491c5569385f53bd6bb3bc)
+
+- Reported that the documented positional file argument was rejected by `peertube-cli upload` and gave the supported `--file` form.
+- The project owner marked the report as a confirmed bug and closed it as fixed on 2026-11-20.
+
+## Accepted issues — follow-up pending
+
+### Decidim — PostgreSQL version in Ubuntu installation guide
+
+[Issue #18158](https://github.com/decidim/decidim/issues/18158) · [Maintainer follow-up #18176](https://github.com/decidim/decidim/issues/18176)
+
+- Reported that the Ubuntu 24.04 guide selects PostgreSQL 16 while the documented requirement is 17.4 or newer.
+- The maintainer closed the report in favor of follow-up #18176. The follow-up remains open; a fix is not claimed.
+
+### pyRiemann — determinant normalization at EEG scale
+
+[Issue #516](https://github.com/pyRiemann/pyRiemann/issues/516) · [Project member response](https://github.com/pyRiemann/pyRiemann/issues/516#issuecomment-7138443797)
+
+- Reproduced determinant underflow on invertible, small-scale covariance matrices and proposed using `slogdet`.
+- A project member agreed with the proposed approach and requested an equivalence test. The issue remains open; implementation is pending.
